@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Canvas | Контрольный стенд</title>
+  <link rel="stylesheet" href="./canvas.css">
+  <script src="./film.js" defer></script>
+  <script src="./canvas.js" defer></script>
+</head>
+<body>
+  <a class="skip" href="#bench">Перейти к холсту</a>
+  <header class="top">
+    <span class="top-blur top-blur-soft" aria-hidden="true"></span><span class="top-blur top-blur-mid" aria-hidden="true"></span><span class="top-blur top-blur-deep" aria-hidden="true"></span>
+    <nav class="frame nav-inner" aria-label="Главная навигация">
+      <a class="lab-mark" href="#home"><span class="lab-icon" aria-hidden="true"></span>Canvas</a>
+      <div><a href="#bench">Холст</a><a href="#inspector">Сохранение</a></div>
+    </nav>
+  </header>
+  <main>
+    <section class="hero" id="home" aria-labelledby="page-title">
+      <video id="hero-film" class="hero-film" poster="./assets/hero.webp" data-desktop="./assets/hero.mp4" data-mobile="./assets/hero-mobile.mp4" muted loop playsinline preload="none" aria-hidden="true"></video>
+      <div class="frame hero-layout">
+        <p class="hero-label">Диагностика Canvas</p>
+        <h1 id="page-title">Сохранить.<br><em>Восстановить.</em></h1>
+        <p>Проверьте, как штрихи переживают ошибку записи и перезагрузку страницы.</p>
+        <a class="hero-action" href="#bench">Открыть холст <span aria-hidden="true">↘</span></a>
+      </div>
+      <button id="video-toggle" type="button" class="video-toggle" aria-controls="hero-film" hidden><span class="play-symbol" aria-hidden="true"></span><span id="video-label">Воспроизвести видео</span></button>
+    </section>
+    <section class="frame test-lab" id="bench" aria-labelledby="test-title">
+      <div class="lab-heading"><h2 id="test-title">Проверка состояния</h2><p>Учебный стенд. Сохранение и ошибка моделируются в браузере. Для проверки проекта PHP/MySQL потребуются его ТЗ и исходники.</p></div>
+      <div class="workspace">
+      <section class="panel surface" aria-labelledby="drawing-title">
+        <h3 id="drawing-title">Холст</h3>
+        <p>Проведите по холсту мышью или пальцем. Для клавиатуры доступен тестовый штрих.</p>
+        <div class="canvas-stage"><div id="capture-sweep" aria-hidden="true"></div><canvas id="drawing" aria-label="Учебный холст для рисования" width="720" height="470">
+          Ваш браузер не поддерживает Canvas. Добавьте тестовый штрих кнопкой ниже.
+        </canvas></div>
+        <div class="actions">
+          <button type="button" class="secondary" id="sample">Добавить тестовый штрих</button>
+          <button type="button" class="secondary" id="undo" disabled>Отменить штрих</button>
+          <button type="button" class="secondary" id="clear" disabled>Очистить холст</button>
+        </div>
+      </section>
+      <section class="panel inspector" id="inspector" aria-labelledby="inspector-title">
+        <h3 id="inspector-title">Сохранение</h3>
+        <dl class="state-list">
+          <div><dt>Штрихов на холсте</dt><dd id="stroke-count">0</dd></div>
+          <div><dt>Штрихов в снимке</dt><dd id="saved-count">0</dd></div>
+          <div><dt>Масштаб Canvas</dt><dd id="screen-scale">—</dd></div>
+        </dl>
+        <label class="toggle"><input id="fail-save" type="checkbox"> Имитировать ошибку сохранения</label>
+        <div class="actions">
+          <button type="button" id="save">Сохранить</button>
+          <button type="button" class="secondary" id="load" disabled>Загрузить снимок</button>
+        </div>
+        <p id="message" class="status" role="status">Добавьте штрих и сохраните снимок.</p>
+        <p class="muted">Снимок остаётся в этом браузере. При включённой имитации сбоя предыдущий снимок остаётся доступен.</p>
+      </section>
+      </div>
+    </section>
+  </main>
+  <nav class="lower-dock" aria-label="Разделы на телефоне">
+    <span class="dock-selection" aria-hidden="true"></span>
+    <a href="#bench" aria-current="location" aria-label="Холст"><span class="dock-icon dock-drawing" aria-hidden="true"></span><span class="dock-label" aria-hidden="true">Холст</span></a>
+    <a href="#inspector" aria-label="Снимок"><span class="dock-icon dock-snapshot" aria-hidden="true"></span><span class="dock-label" aria-hidden="true">Снимок</span></a>
+  </nav>
+</body>
+</html>
